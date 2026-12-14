@@ -3,21 +3,24 @@
 //   <Button variant="sekundar" pressed={favorit} etikett={`Favorit: ${pryl.namn}`} onClick={() => onToggleFavorit(pryl.id)}>
 //     {favorit ? "♥" : "♡"}
 //   </Button>
-import type { Pryl } from "../types.ts";
-import { formatPris } from "../utils/format.ts";
-import StatusBadge from "./StatusBadge.tsx";
-import Button from "./Button.tsx";
-import styles from "./PrylKort.module.css";
+
+import type { Pryl } from '../types.ts'
+import { formatPris } from '../utils/format.ts'
+import StatusBadge from './StatusBadge.tsx'
+import Button from './Button.tsx'
+import styles from './PrylKort.module.css'
 
 type PrylKortProps = {
-  pryl: Pryl;
-  favorit: boolean;
-  onToggleFavorit: (id: number) => void; // tar ett id, ger inget tillbaka
-};
+  pryl: Pryl
+  favorit: boolean
+  onToggleFavorit: (id: number) => void // tar ett id, ger inget tillbaka
+}
 
-export default function PrylKort({ pryl, favorit, onToggleFavorit }: PrylKortProps) {
-  void favorit;
-  void onToggleFavorit;
+export default function PrylKort({
+  pryl,
+  favorit,
+  onToggleFavorit
+}: PrylKortProps) {
   return (
     <article className={styles.kort}>
       <div className={styles.bild} aria-hidden="true">
@@ -29,6 +32,14 @@ export default function PrylKort({ pryl, favorit, onToggleFavorit }: PrylKortPro
       <p className={styles.pris}>{formatPris(pryl.prisPerDag)} per dag</p>
       <StatusBadge ledig={pryl.ledig} />
       <Button disabled={!pryl.ledig}>Låna</Button>
+      <button
+        className={styles.favorit}
+        aria-pressed={favorit}
+        aria-label={`Favorit: ${pryl.namn}`}
+        onClick={() => onToggleFavorit(pryl.id)}
+      >
+        {favorit ? '♥' : '♡'}
+      </button>
     </article>
-  );
+  )
 }
