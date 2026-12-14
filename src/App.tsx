@@ -19,8 +19,13 @@ export default function App() {
   function hanteraToggle(id: number) {
     setFavoriter(toggleFavorit(favoriter, id))
   }
+
+  function nollstallFavoriter() {
+    setFavoriter([])
+  }
+
   return (
-    <Layout antalFavoriter={favoriter.length}>
+    <Layout antalFavoriter={favoriter.length} onNollstall={nollstallFavoriter}>
       <Prylar
         prylar={prylar}
         favoriter={favoriter}

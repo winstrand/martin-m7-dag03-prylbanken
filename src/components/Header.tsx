@@ -4,9 +4,10 @@
 // (aria-live gör att skärmläsare läser upp nya siffran när den ändras.)
 type HeaderProps = {
   antalFavoriter: number
+  onNollstall: () => void
 }
 
-export default function Header({ antalFavoriter }: HeaderProps) {
+export default function Header({ antalFavoriter, onNollstall }: HeaderProps) {
   return (
     <header className="header">
       <div>
@@ -21,6 +22,14 @@ export default function Header({ antalFavoriter }: HeaderProps) {
       <p className="header__favoriter" aria-live="polite">
         Favoriter: {antalFavoriter}
       </p>
+      <button
+        type="button"
+        className="header__nollstall"
+        onClick={onNollstall}
+        disabled={antalFavoriter === 0}
+      >
+        Nollställ
+      </button>
     </header>
   )
 }
