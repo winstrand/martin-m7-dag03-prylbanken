@@ -4,6 +4,8 @@
 //   - finns det inte? Lägg till det sist (tips: [...favoriter, id])
 // Ändra aldrig favoriter direkt (inget push eller splice). Det är en regel i React.
 export function toggleFavorit(favoriter: number[], id: number): number[] {
-  void id;
-  return favoriter;
+  if (favoriter.includes(id)) {
+    return favoriter.filter((favorit) => favorit !== id)
+  }
+  return [...favoriter, id]
 }
